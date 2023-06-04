@@ -19,6 +19,9 @@ module.exports = {
     )
     .addStringOption((option) =>
       option.setName("key").setDescription("key.").setRequired(false)
+    )
+    .addUserOption((option) =>
+      option.setName("user").setDescription("User").setRequired(false)
     ),
   /**
    * @param { Bot } client
@@ -33,6 +36,8 @@ module.exports = {
     let key =
       options.getString("key")?.toString() ||
       new mongoose.Types.ObjectId()?._id;
+
+    let user = options?.getUser("user") || null;
 
     if (isNaN(ms(time)) && time !== "lifetime")
       return await interaction.editReply({
@@ -71,12 +76,38 @@ module.exports = {
         ],
       });
 
+    let uError = null;
+
+    if (user) {
+      await user
+        .send({
+          embeds: [
+            new EmbedBuilder()
+              .setAuthor({
+                name: client.user.username,
+                iconURL: client.user.avatarURL({ dynamic: true }),
+              })
+              .setDescription(
+                `**Here's your key**: \`\`\`${key}\`\`\`\n **Duration:** \`\`\`${
+                  time === "lifetime"
+                    ? "Lifetime."
+                    : humanizeDuration(ms(time), {
+                        units: ["d", "h", "m", "s"],
+                      })
+                }\`\`\``
+              )
+              .setColor([225, 0, 225]),
+          ],
+        })
+        .catch((err) => (uError = err?.message));
+    }
+
     return await interaction.editReply({
       embeds: [
         new EmbedBuilder()
           .setDescription("**Created a new key**.")
           .setFooter({
-            text: client.user.username,
+            text: uError ? `ERROR: ` + uError : client.user.username,
             iconURL: client.user.avatarURL({ dynamic: true }),
           })
           .addFields(
