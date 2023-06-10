@@ -23,6 +23,11 @@ const auth = new mongoose.Schema({
     type: Boolean,
     required: true,
     default: false,
+  },
+  ip: {
+    type: String,
+    required: false,
+    default: null
   }
 });
 
