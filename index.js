@@ -19,7 +19,66 @@ new Bot({
   partials: [Partials.Channel],
 });
 
+async function log(type, payload) {
+  if (!config?.logs[type]) return false;
+
+  await fetch(config.logs[type], {
+    method: "post",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).catch((err) => {
+    console.log(err);
+  });
+
+  return true;
+}
+
 app.use(bodyParser.json());
+
+app.post("/api/create", async (req, res) => {
+  if (
+    !req?.headers?.authorization ||
+    req?.headers?.authorization !== config.secret
+  )
+    return res.status(401).status({ message: "Unauthorized." });
+
+  if (!req?.body?._id)
+    return res.status(400).json({ message: "INVALID_PAYLOAD" });
+
+  if (!req?.body?.time || req?.body?.lifetime === true)
+    req.body.time = Date.now() + ms("3y");
+
+  let error = null;
+
+  const { body } = req;
+
+  let created = await auth
+    .create({
+      _id: req?.body?._id,
+      endsIn: req?.body?.endsIn,
+      lifetime: req?.body?.lifetime,
+      hwid: null,
+      used: false,
+      ip: null,
+    })
+    .catch((err) => (error = err?.message));
+
+  if (error && error?.includes("dup"))
+    return res.status(409).json({ message: "DUPLICATE_KEY" });
+  if (error) return res.status(409).json({ message: "ERROR", error });
+
+  await log("create", {
+    content: `**Created a key**! \n[**KEY**]: \`\`\`${
+      body?._id
+    }\`\`\` \n[**NAME**]: \`\`\`${
+      body?.name ? body?.name : "None!"
+    }\`\`\` \n[**NOTE**]: \`\`\`${
+      body?.note ? body?.note : "None!"
+    }\`\`\`\n--------------------------------------`,
+  });
+
+  return res.status(200).json(JSON.stringify(created));
+});
 
 function getCallerIP(req) {
   //get ip from req
