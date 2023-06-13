@@ -35,6 +35,57 @@ async function log(type, payload) {
 
 app.use(bodyParser.json());
 
+app.post("/api/admin/login", async (req, res) => {
+  if (!req.headers) return res.status(401).json({ message: "Unauthorized" });
+  if (!req.headers.authorization)
+    return res.status(401).json({ message: "Unauthorized" });
+
+  if (req.headers.authorization === config.secret)
+    return res.status(200).json({ message: "LOGGED_IN" });
+  else return res.status(401).json({ message: "Unauthorized" });
+});
+
+app.post("/api/deletekey", async (req, res) => {
+  if (!req.headers) return res.status(401).json({ message: "Unauthorized" });
+  if (!req.headers.authorization || req.headers.authorization !== config.secret)
+    return res.status(401).json({ message: "Unauthorized" });
+
+  if (!req?.body?.key) return res.status(400).json({ message: "INVALID_KEY" });
+  let data = await auth.findById(req?.body?.key);
+  if (!data) return res.status(400).json({ message: "INVALID_KEY" });
+
+  await auth.findByIdAndDelete(req?.body?.key);
+
+  return res.status(200).json({ message: "SUCCESS" });
+});
+
+app.post("/api/resethwid", async (req, res) => {
+  if (!req.headers) return res.status(401).json({ message: "Unauthorized" });
+  if (!req.headers.authorization || req.headers.authorization !== config.secret)
+    return res.status(401).json({ message: "Unauthorized" });
+
+  if (!req?.body?.key) return res.status(400).json({ message: "INVALID_KEY" });
+  let data = await auth.findById(req?.body?.key);
+
+  if (!data) return res.status(400).json({ message: "INVALID_KEY" });
+
+  data.hwid = null;
+  await data.save();
+
+  return res.status(200).json({ message: "SUCCESS" });
+});
+
+app.get("/api/admin/keys", async (req, res) => {
+  if (!req.headers) return res.status(401).json({ message: "Unauthorized" });
+  if (!req.headers.authorization || req.headers.authorization !== config.secret)
+    return res.status(401).json({ message: "Unauthorized" });
+
+  let data = await auth.find({});
+  if (!data?.length) return res.status(200).json({ message: [] });
+
+  return res.status(200).json({ message: data });
+});
+
 app.post("/api/create", async (req, res) => {
   if (
     !req?.headers?.authorization ||
