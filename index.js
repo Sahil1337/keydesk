@@ -86,6 +86,13 @@ app.get("/api/admin/keys", async (req, res) => {
   return res.status(200).json({ message: data });
 });
 
+app.post("/api/keyinfo", async (req, res) => {
+  if (!req?.body?.key) return res.status(400).json({ message: "INVALID_KEY" });
+  let data = await auth.findById(req.body.key);
+  if (!data) return res.status(400).json({ message: "INVALID_KEY" });
+  return res.status(200).json(data);
+});
+
 app.post("/api/create", async (req, res) => {
   if (
     !req?.headers?.authorization ||
