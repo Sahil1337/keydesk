@@ -28,3 +28,21 @@ export const getKeyInfo = (key: string): Promise<any> => {
             })
     })
 }
+
+export const login = (secret: string) => {
+    return new Promise(async resolve => {
+        let req = await fetch(BASE_URL + "/admin/login", {
+            method: 'POST',
+            headers: {
+                "Content-type": "application/json",
+                authorization: secret
+            }
+        })
+
+        if (req.status === 200) {
+            localStorage.setItem("secret", secret)
+            resolve(true)
+        }
+        else resolve(false)
+    })
+}
