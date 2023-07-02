@@ -1,4 +1,5 @@
 'use client'
+import Sidebar from "@/components/Sidebar"
 import { useAdmin } from "@/hooks/admin"
 import { login } from "@/utils/api"
 import { useState } from "react"
@@ -28,9 +29,13 @@ export default function RootLayout({
     return (
         <div className="flex flex-row w-screen h-screen">
             {isLogged ? (
-                <div className="flex flex-col grow">
-                    {children}
-                </div>
+                <>
+                    <Sidebar />
+                    <div className="h-full w-1/6"></div>
+                    <div className="flex flex-col grow">
+                        {children}
+                    </div>
+                </>
             ) : (
                 <div className="flex flex-col justify-center items-center w-full h-full">
                     <div className="bg-gray-800 p-5 md:w-1/2 w-3/4 text-white rounded-xl m-4">
