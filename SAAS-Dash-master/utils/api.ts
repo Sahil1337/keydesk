@@ -46,3 +46,47 @@ export const login = (secret: string) => {
         else resolve(false)
     })
 }
+
+export const createKey = (key: string, endsIn: number, lifetime: boolean, name: string, note: string) => {
+    return new Promise(async resolve => {
+        const secret = localStorage.getItem("secret");
+
+        await fetch(BASE_URL + "/create", {
+            method: 'POST',
+            body: JSON.stringify({
+                _id: key,
+                endsIn,
+                lifetime,
+                hwid: null,
+                used: false,
+                ip: null,
+                name,
+                note
+            }),
+            //@ts-ignore
+            headers: {
+                "Content-Type": "application/json",
+                authorization: secret
+            }
+        }).catch(err => resolve({
+            error: err.message
+        }))
+            .then(async res => {
+                //@ts-ignore
+                if (res.status === 401) {
+                    resolve({
+                        error: "Unauthorized"
+                    })
+                    return
+                    //@ts-ignore
+                } else if (res.status === 409) {
+                    resolve({
+                        error: (await res!.json()).message
+                    })
+                    return
+                }
+
+                resolve(await res!.json())
+            })
+    })
+}
