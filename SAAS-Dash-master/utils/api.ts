@@ -29,6 +29,33 @@ export const getKeyInfo = (key: string): Promise<any> => {
     })
 }
 
+export const getKeys = () => {
+    return new Promise(async resolve => {
+        const secret = localStorage.getItem("secret");
+
+        let req = await fetch(BASE_URL + "/admin/keys", {
+            method: 'GET',
+            //@ts-ignore
+            headers: {
+                authorization: secret
+            }
+        }).catch(err => resolve({
+            error: err.message
+        }))
+            .then(async res => {
+                //@ts-ignore
+                if (res.status === 401) {
+                    resolve({
+                        error: "Unauthorized"
+                    })
+                    return
+                }
+                let json = await res!.json()
+                resolve(json)
+            })
+    })
+}
+
 export const login = (secret: string) => {
     return new Promise(async resolve => {
         let req = await fetch(BASE_URL + "/admin/login", {
@@ -80,6 +107,80 @@ export const createKey = (key: string, endsIn: number, lifetime: boolean, name: 
                     return
                     //@ts-ignore
                 } else if (res.status === 409) {
+                    resolve({
+                        error: (await res!.json()).message
+                    })
+                    return
+                }
+
+                resolve(await res!.json())
+            })
+    })
+}
+
+export const deleteKey = (key: string) => {
+    return new Promise(async resolve => {
+        const secret = localStorage.getItem("secret");
+
+        let req = await fetch(BASE_URL + "/deletekey", {
+            method: 'POST',
+            body: JSON.stringify({
+                key
+            }),
+            //@ts-ignore
+            headers: {
+                "Content-Type": "application/json",
+                authorization: secret
+            }
+        }).catch(err => resolve({
+            error: err.message
+        }))
+            .then(async res => {
+                //@ts-ignore
+                if (res.status === 401) {
+                    resolve({
+                        error: "Unauthorized"
+                    })
+                    return
+                    // @ts-ignore
+                } else if (res.status === 400) {
+                    resolve({
+                        error: (await res!.json()).message
+                    })
+                    return
+                }
+
+                resolve(await res!.json())
+            })
+    })
+}
+
+export const resetHwid = (key: string) => {
+    return new Promise(async resolve => {
+        const secret = localStorage.getItem("secret");
+
+        let req = await fetch(BASE_URL + "/resethwid", {
+            method: 'POST',
+            body: JSON.stringify({
+                key
+            }),
+            //@ts-ignore
+            headers: {
+                "Content-Type": "application/json",
+                authorization: secret
+            }
+        }).catch(err => resolve({
+            error: err.message
+        }))
+            .then(async res => {
+                //@ts-ignore
+                if (res.status === 401) {
+                    resolve({
+                        error: "Unauthorized"
+                    })
+                    return
+                    // @ts-ignore
+                } else if (res.status === 400) {
                     resolve({
                         error: (await res!.json()).message
                     })
