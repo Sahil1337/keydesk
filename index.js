@@ -191,6 +191,16 @@ app.post("/login", async (req, res) => {
   });
 });
 
+app.use("/", express.static("./SAAS-Dash-master/out"));
+
+const paths = ["admin.html", "admin/create.html", "admin/manage.html"];
+
+for (let path of paths) {
+  app.get("/" + path.split(".")[0], (req, res) => {
+    res.sendFile(__dirname + "/SAAS-Dash-master/out/" + path);
+  });
+}
+
 app.listen(80, () => {
   console.log("[MESSAGE]: App ready at port:", 80);
 

@@ -7,5 +7,9 @@
     "mongoose": "^7.1.0",
     "ms": "^2.1.3",
     "node-fetch": "^2.6.9"
+  },
+  "scripts": {
+    "build": "cd SAAS-Dash-master && yarn build",
+    "dev": "yarn build && node ."
   }
 }
