@@ -35,6 +35,23 @@ async function log(type, payload) {
 
 app.use(bodyParser.json());
 
+app.post("/api/panel/login", async (req, res) => {
+  if (!req?.body || !req?.body?.name || !req?.body?.secret) {
+    return res.status(401).json({ message: "Unauthorised" });
+  }
+
+  const secret = req?.body?.secret;
+  const name = req?.body?.name;
+
+  let data = config?.panels?.find(
+    (x) => x?.name === name && x?.secret === secret
+  );
+
+  if (!data) return res.status(401).json({ message: "Unauthorised" });
+
+  return res.status(200).json({ message: `Logged in as ${data?.name}` });
+});
+
 app.post("/api/admin/login", async (req, res) => {
   if (!req.headers) return res.status(401).json({ message: "Unauthorized" });
   if (!req.headers.authorization)
