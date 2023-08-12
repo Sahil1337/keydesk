@@ -8,4 +8,5 @@ module.exports = {
     create: "",
   },
   secret: "change-me",
+  autobuy_secret: "change-me-too",
 };

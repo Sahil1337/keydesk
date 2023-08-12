@@ -35,6 +35,61 @@ async function log(type, payload) {
 
 app.use(bodyParser.json());
 
+app.post("/api/autobuy", async (req, res) => {
+  if (!req.headers) return res.status(401).json({ message: "Unauthorized" });
+  if (
+    !req.headers.authorization ||
+    req.headers.authorization !== config.autobuy_secret
+  )
+    return res.status(401).json({ message: "Unauthorized" });
+
+  if (!req?.body || !req?.body?.type)
+    return res.status(400).json({ message: "Bad request." });
+
+  let key = new mongoose.Types.ObjectId();
+  let time = 0;
+  let lifetime = false;
+
+  switch (req?.body?.type) {
+    case "daily":
+      time = Date.now() + ms("1d");
+      break;
+
+    case "weekly":
+      time = Date.now() + ms("7d");
+      break;
+
+    case "monthly":
+      time = Date.now() + ms("31d");
+      break;
+
+    case "lifetime":
+      lifetime = true;
+      time = Date.now() + ms("3y");
+      break;
+  }
+
+  let response = await fetch("http://localhost/api/create", {
+    headers: {
+      "content-type": "application/json",
+      authorization: config?.secret,
+    },
+    method: "POST",
+    body: JSON.stringify({
+      key: key?._id,
+      endsIn: time,
+      lifetime: lifetime,
+    }),
+  });
+
+  let json = JSON?.parse(await response?.json());
+
+  if (!json?._id)
+    return res.status(400).json({ message: "INVALID_RESPONSE_RECIEVED" });
+
+  return res.status(200).json(json?._id);
+});
+
 app.post("/api/panel/login", async (req, res) => {
   if (!req?.body || !req?.body?.name || !req?.body?.secret) {
     return res.status(401).json({ message: "Unauthorised" });
