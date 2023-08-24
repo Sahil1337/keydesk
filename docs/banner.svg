@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Authkey: self-hosted license keys with hardware locking">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#030712"/>
+      <stop offset="1" stop-color="#0b1424"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.16" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#10b981" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1f2937" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1280" height="320" rx="18"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="320" fill="url(#bg)"/>
+    <rect width="1280" height="320" fill="url(#grid)"/>
+    <rect width="1280" height="320" fill="url(#glow)"/>
+  </g>
+
+  <!-- logo -->
+  <g transform="translate(96 100)">
+    <rect width="120" height="120" rx="28" fill="#064e3b" stroke="#10b981" stroke-opacity="0.55" stroke-width="2"/>
+    <g transform="translate(24 24) scale(3)" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.03 5.91c-.57-.1-1.17.03-1.58.44L10.5 18H8.25v2.25H6v2.25H2.25v-2.82c0-.6.24-1.17.66-1.59l6.4-6.4c.41-.41.54-1.01.44-1.58A6 6 0 1 1 21.75 8.25Z"/>
+    </g>
+  </g>
+
+  <!-- title -->
+  <g font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="252" y="150" font-size="60" font-weight="700" fill="#f9fafb" letter-spacing="-1.5">Authkey</text>
+    <text x="254" y="190" font-size="22" fill="#9ca3af">Self-hosted license keys with hardware locking</text>
+
+    <g font-size="15" font-weight="500" fill="#6ee7b7">
+      <rect x="254" y="212" width="96" height="30" rx="15" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-opacity="0.4"/>
+      <text x="302" y="232" text-anchor="middle">REST API</text>
+      <rect x="360" y="212" width="112" height="30" rx="15" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-opacity="0.4"/>
+      <text x="416" y="232" text-anchor="middle">Discord bot</text>
+      <rect x="482" y="212" width="148" height="30" rx="15" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-opacity="0.4"/>
+      <text x="556" y="232" text-anchor="middle">Admin dashboard</text>
+    </g>
+  </g>
+
+  <!-- sample license card -->
+  <g transform="translate(812 86)">
+    <rect width="372" height="148" rx="16" fill="#0b1220" stroke="#1f2937" stroke-width="1.5"/>
+    <text x="28" y="40" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" letter-spacing="1.2" fill="#6b7280">LICENSE KEY</text>
+    <text x="28" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" fill="#e5e7eb">7KQ2M-XW9PD-3HJTN-BV4RC</text>
+    <g font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">
+      <rect x="28" y="98" width="84" height="28" rx="14" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.35"/>
+      <circle cx="45" cy="112" r="3.5" fill="#34d399"/>
+      <text x="56" y="117" fill="#6ee7b7" font-weight="500">Active</text>
+      <text x="128" y="117" fill="#9ca3af">Locked to S-1-5-21-…-1001</text>
+    </g>
+  </g>
+</svg>

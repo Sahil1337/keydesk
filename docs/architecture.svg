@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="Architecture: a client app, a storefront, a browser and Discord talk to one Node.js process containing an Express API, a static dashboard and a Discord bot. Both use MongoDB through the same Mongoose model.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#030712"/><stop offset="1" stop-color="#0b1424"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1f2937" stroke-width="1" opacity="0.45"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker>
+    <clipPath id="frame"><rect width="1280" height="560" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)"><rect width="1280" height="560" fill="url(#bg)"/><rect width="1280" height="560" fill="url(#grid)"/></g>
+  <g font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="32" y="166" width="1216" height="250" rx="20" fill="#0b1220" fill-opacity="0.85" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text x="58" y="196" font-size="13" letter-spacing="1.2" fill="#6b7280">ONE NODE.JS PROCESS (index.js)</text>
+    <g stroke="#4b5563" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+      <path d="M180 114V218"/><path d="M460 114V218"/><path d="M780 114V218"/><path d="M1100 114V218"/>
+      <path d="M180 298V470"/><path d="M1100 298V470"/>
+    </g>
+    <g font-size="12.5" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+      <text x="192" y="146">POST /login</text><text x="472" y="146">POST /api/autobuy</text>
+      <text x="792" y="146">/admin, /api/*</text><text x="1112" y="146">slash commands</text>
+    </g>
+    <g>
+      <rect x="60" y="40" width="240" height="74" rx="14" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+      <text x="180" y="72" text-anchor="middle" font-size="17" font-weight="600" fill="#f3f4f6">Your app</text>
+      <text x="180" y="94" text-anchor="middle" font-size="13" fill="#9ca3af">sends key + hardware ID</text>
+      <rect x="340" y="40" width="240" height="74" rx="14" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+      <text x="460" y="72" text-anchor="middle" font-size="17" font-weight="600" fill="#f3f4f6">Storefront</text>
+      <text x="460" y="94" text-anchor="middle" font-size="13" fill="#9ca3af">buys a key automatically</text>
+      <rect x="660" y="40" width="240" height="74" rx="14" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+      <text x="780" y="72" text-anchor="middle" font-size="17" font-weight="600" fill="#f3f4f6">Browser</text>
+      <text x="780" y="94" text-anchor="middle" font-size="13" fill="#9ca3af">customers and admins</text>
+      <rect x="980" y="40" width="240" height="74" rx="14" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+      <text x="1100" y="72" text-anchor="middle" font-size="17" font-weight="600" fill="#f3f4f6">Discord</text>
+      <text x="1100" y="94" text-anchor="middle" font-size="13" fill="#9ca3af">owners and customers</text>
+    </g>
+    <g>
+      <rect x="60" y="218" width="840" height="80" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <text x="84" y="252" font-size="17" font-weight="600" fill="#f3f4f6">Express 4 API + dashboard</text>
+      <text x="84" y="276" font-size="13" fill="#9ca3af">key login with HWID lock · admin endpoints · static Next.js export (SAAS-Dash-master/out)</text>
+      <rect x="980" y="218" width="240" height="80" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <text x="1004" y="252" font-size="17" font-weight="600" fill="#f3f4f6">Discord bot</text>
+      <text x="1004" y="276" font-size="13" fill="#9ca3af">discord.js 14 · slash commands</text>
+    </g>
+    <path d="M60 470H1220" stroke="none"/>
+    <g>
+      <rect x="60" y="470" width="1160" height="64" rx="14" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.6"/>
+      <text x="84" y="498" font-size="17" font-weight="600" fill="#6ee7b7">MongoDB via Mongoose 7</text>
+      <text x="84" y="520" font-size="13" fill="#a7f3d0" fill-opacity="0.8">one `auth` model: _id (the key), endsIn, lifetime, hwid, used, ip. Shared by the API and the bot.</text>
+    </g>
+  </g>
+</svg>
