@@ -1,5 +1,5 @@
 node_modules/
 .env
-SAAS-Dash-master/.next/
-SAAS-Dash-master/out/
+dashboard/.next/
+dashboard/out/
 .DS_Store

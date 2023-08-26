@@ -57,7 +57,7 @@ Requires Node.js 18+ and a MongoDB database.
 
 ```bash
 yarn install                   # server dependencies (or npm install)
-cd SAAS-Dash-master && yarn install && cd ..
+cd dashboard && yarn install && cd ..
 ```
 
 Fill in `config.js`:
@@ -75,7 +75,7 @@ Fill in `config.js`:
 Then build the dashboard and start the server:
 
 ```bash
-yarn build     # exports the dashboard to SAAS-Dash-master/out
+yarn build     # exports the dashboard to dashboard/out
 node .         # listens on port 80
 ```
 
@@ -137,7 +137,7 @@ Express serves.
 ├── events/               # ready, interactionCreate
 ├── utils/                # command and event loaders
 ├── database/auth.js      # Mongoose model for keys
-├── SAAS-Dash-master/     # Next.js dashboard
+├── dashboard/     # Next.js dashboard
 └── test.js               # small script to try the panel login
 ```
 

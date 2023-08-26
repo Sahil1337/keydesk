@@ -11,7 +11,7 @@
     "node-fetch": "^2.6.9"
   },
   "scripts": {
-    "build": "cd SAAS-Dash-master && yarn build",
+    "build": "cd dashboard && yarn build",
     "dev": "yarn build && node ."
   }
 }

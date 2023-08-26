@@ -263,13 +263,13 @@ app.post("/login", async (req, res) => {
   });
 });
 
-app.use("/", express.static("./SAAS-Dash-master/out"));
+app.use("/", express.static("./dashboard/out"));
 
 const paths = ["admin.html", "admin/create.html", "admin/manage.html"];
 
 for (let path of paths) {
   app.get("/" + path.split(".")[0], (req, res) => {
-    res.sendFile(__dirname + "/SAAS-Dash-master/out/" + path);
+    res.sendFile(__dirname + "/dashboard/out/" + path);
   });
 }
 
