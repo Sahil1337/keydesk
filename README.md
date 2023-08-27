@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Authkey" width="100%">
+  <img src="docs/banner.svg" alt="Keydesk" width="100%">
 </p>
 
 A license-key server with HWID locking: each key locks to the first machine that activates it.

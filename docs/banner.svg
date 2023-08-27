@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Authkey: self-hosted license keys with hardware locking">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Keydesk: self-hosted license keys with hardware locking">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#030712"/>
@@ -30,8 +30,8 @@
 
   <!-- title -->
   <g font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <text x="252" y="150" font-size="60" font-weight="700" fill="#f9fafb" letter-spacing="-1.5">Authkey</text>
-    <text x="254" y="190" font-size="22" fill="#9ca3af">Self-hosted license keys with hardware locking</text>
+    <text x="252" y="150" font-size="60" font-weight="700" fill="#f9fafb" letter-spacing="-1.5">Keydesk</text>
+    <text x="254" y="190" font-size="22" fill="#9ca3af">Generate, sell and manage license keys</text>
 
     <g font-size="15" font-weight="500" fill="#6ee7b7">
       <rect x="254" y="212" width="96" height="30" rx="15" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-opacity="0.4"/>
