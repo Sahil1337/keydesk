@@ -2,11 +2,8 @@
   <img src="docs/banner.svg" alt="Authkey" width="100%">
 </p>
 
-A license-key server I built in 2023 while learning Node.js, MongoDB and Next.js. Each key locks to
-the first machine that activates it (HWID lock). Keys are managed from a Discord bot, a web
-dashboard, or an autobuy webhook for automated sales.
-
-> A learning project, published as it was. It may need updates to run today.
+A license-key server with HWID locking: each key locks to the first machine that activates it.
+Keys are managed from a Discord bot, a web dashboard, or an autobuy webhook for automated sales.
 
 ## Features
 
